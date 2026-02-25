@@ -476,7 +476,7 @@ body {
   background-position: center;
 }
 
-/* Fixed layer that always covers the viewport */
+/* Fixe layer that always covers the viewport */
 body::before {
   content: "";
   position: fixed;
