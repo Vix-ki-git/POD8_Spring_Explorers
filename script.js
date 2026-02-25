@@ -191,7 +191,6 @@ function updateCountdown() {
     countdownInfo.textContent = "No upcoming tasks";
     return;
   }
- 
   const priorityOrder = { High: 3, Medium: 2, Low: 1 };
   activeTasks.sort((a, b) => {
     const startA = new Date(`${a.date}T${a.start}`);
@@ -201,42 +200,51 @@ function updateCountdown() {
     }
     return startA - startB;
   });
- 
-  const nextTask = activeTasks[0];
-  const nextStart = new Date(`${nextTask.date}T${nextTask.start}`);
-  const nextEnd = new Date(nextStart.getTime() + nextTask.time * 1000);
- 
-  const startDiff = Math.floor((nextStart - now) / 1000);
-  const endDiff = Math.floor((nextEnd - now) / 1000);
- 
+  // Find earliest start time among active tasks
+  const nextStartTime = new Date(`${activeTasks[0].date}T${activeTasks[0].start}`);
+  // all tasks that share that same start time
+  const simultaneousTasks = activeTasks.filter(
+    task => new Date(`${task.date}T${task.start}`).getTime() === nextStartTime.getTime()
+  );
+  // Reset highlights
   [...taskList.children].forEach(li => li.classList.remove("active-task"));
-  const activeIndex = tasks.indexOf(nextTask);
-  if (activeIndex !== -1) {
-    taskList.children[activeIndex].classList.add("active-task");
-    const progressFill = taskList.children[activeIndex].querySelector(".progress-fill");
-    if (endDiff > 0 && startDiff <= 0) {
-      const elapsed = (now - nextStart) / 1000;
-      const percent = Math.min(100, (elapsed / nextTask.time) * 100);
-      progressFill.style.width = percent + "%";
-    } else {
-      progressFill.style.width = "0%";
+  // Loop through each simultaneous task
+  simultaneousTasks.forEach(nextTask => {
+    const nextEnd = new Date(nextStartTime.getTime() + nextTask.time * 1000);
+    const startDiff = Math.floor((nextStartTime - now) / 1000);
+    const endDiff = Math.floor((nextEnd - now) / 1000);
+    const activeIndex = tasks.indexOf(nextTask);
+    if (activeIndex !== -1) {
+      const li = taskList.children[activeIndex];
+      li.classList.add("active-task");
+      const progressFill = li.querySelector(".progress-fill");
+      if (endDiff > 0 && startDiff <= 0) {
+        const elapsed = (now - nextStartTime) / 1000;
+        const percent = Math.min(100, (elapsed / nextTask.time) * 100);
+        progressFill.style.width = percent + "%";
+      } else {
+        progressFill.style.width = "0%";
+      }
     }
-  }
+  });
+  // countdown messages for all simultaneous tasks
+  const messages = simultaneousTasks.map(nextTask => {
+    const nextEnd = new Date(nextStartTime.getTime() + nextTask.time * 1000);
+    const startDiff = Math.floor((nextStartTime - now) / 1000);
+    const endDiff = Math.floor((nextEnd - now) / 1000);
  
-if (startDiff > 0) {
-    countdownInfo.textContent = `Next task "${nextTask.name}" starts in ${formatTime(startDiff)}`;
-  } else if (endDiff > 0)
-   {
-    countdownInfo.textContent = `Task "${nextTask.name}" ends in ${formatTime(endDiff)}`;
-  } else {
-    countdownInfo.textContent = `Task "${nextTask.name}" deadline passed`;
-  }
+    if (startDiff > 0) {
+      return `"${nextTask.name}" starts in ${formatTime(startDiff)}`;
+    } else if (endDiff > 0) {
+      return `"${nextTask.name}" ends in ${formatTime(endDiff)}`;
+    } else {
+      return `"${nextTask.name}" deadline passed`;
+    }
+  });
+  countdownInfo.textContent = messages.join(" | ");
 }
- 
 addBtn.addEventListener('click', addOrUpdateTask);
 calcBtn.addEventListener('click', calculateTotal);
- 
 setInterval(updateCountdown, 1000);
- 
 renderTasks();
 updateCountdown();

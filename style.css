@@ -1,3 +1,20 @@
+/* ========== Base Layout ========== */
+:root {
+  /* Adjust these if you tweak the visual sizes of ribbon/footer */
+  --ribbon-height: 44px;
+  --footer-height: 56px;
+
+  /* Theme */
+  --brand: #e40707;
+  --brand-dark: #7c1313;
+}
+
+* { box-sizing: border-box; }
+
+html, body {
+  height: 100%;
+}
+
 body {
   font-family: Arial, sans-serif;
   background: #eee;
@@ -7,37 +24,49 @@ body {
   background-repeat: no-repeat;
   min-height: 100vh;
   margin: 0;
+
+  /* Keep your original 20px padding, add safe area for fixed bars */
   padding: 20px;
+  padding-top: calc(20px + var(--ribbon-height));
+  padding-bottom: calc(20px + var(--footer-height));
 }
+
+/* ========== Card Container ========== */
 .container {
   max-width: 650px;
   margin: auto;
-  background: white;
+  background: #fff;
   padding: 20px;
   border: 1px solid #ccc;
-  border-radius: 12px;        /* Rounded corners */
-  box-shadow: 0 6px 18px rgba(0,0,0,0.08); /* Subtle shadow for depth */
-  animation: fadeIn 0.8s ease-in-out;      /* Smooth entry animation */
+  border-radius: 12px;
+  box-shadow: 0 6px 18px rgba(0,0,0,0.08);
+  animation: fadeIn 0.8s ease-in-out;
 }
+
 h1 {
   text-align: center;
   margin-bottom: 15px;
 }
+
+/* ========== Input Section ========== */
 .input-section {
   display: flex;
   flex-wrap: wrap;
   gap: 10px;
   margin-bottom: 15px;
 }
+
 .input-group {
   flex: 1;
   min-width: 200px;
 }
+
 label {
   display: block;
   margin-bottom: 3px;
   font-size: 14px;
 }
+
 input[type="text"],
 input[type="number"],
 input[type="time"],
@@ -47,183 +76,20 @@ input[type="date"] {
   border: 1px solid #aaa;
   box-sizing: border-box;
 }
+
 .timeline-inputs {
   display: flex;
   gap: 6px;
 }
-button {
-  padding: 8px 12px;
-  border: 1px solid #e40707;
-  background: #e40707;
-  color: white;
-  cursor: pointer;
-  border-radius: 4px;
-}
- 
-button:hover {
-  background: #7c1313;
-}
- 
-ul {
-  padding: 0;
-  list-style: none;
-}
- 
-li {
-  padding: 10px;
-  border: 1px solid #ccc;
-  margin-bottom: 8px;
-  display: flex;
-  justify-content: space-between;
-}
- 
-.completed {
-  text-decoration: line-through;
-}
- 
-.icons {
-  display: flex;
-  gap: 10px;
-}
- 
-.icons i {
-  cursor: pointer;
-}
- 
-.footer-section {
-  margin-top: 15px;
-  display: flex;
-  flex-wrap: wrap;
-  gap: 15px;
-}
- 
-.result-group {
-  flex: 1;
-}
- 
-.footer-section {
-  display: flex;
-  flex-direction: column;   /* stack items vertically */
-  gap: 15px;
-  align-items: stretch;     /* make children full-width */
-}
-/* Reorder: Countdown first, then Total Duration, then button last */
-.footer-section .result-group:nth-child(3) { /* Countdown group */
-  order: 1;
-}
-.footer-section .result-group:nth-child(2) { /* Total Duration group */
-  order: 2;
-}
-#calcBtn {
-  order: 3;
-  align-self: center;       /* center the button horizontally */
-}
-/* Make Countdown visually take more space horizontally (full line)and comfortably tall for two lines of content */
-#countdownInfo {
+
+select {
   width: 100%;
-  min-height: 25px;         /* enough for two lines */
-  display: block;
+  padding: 6px;
+  border: 1px solid #aaa;
+  background: #fff;
 }
-/* Ensure inputs/boxes fill the available width on their lines */
-.result-group {
-  width: 100%;
-}
-#totalDuration {
-  width: 100%;
-}
-/* Priority badge (minimal) */
-.priority-badge {
-  display: inline-block;
-  margin-left: 8px;
-  padding: 2px 6px;
-  border-radius: 10px;
-  font-size: 12px;
-  color: #fff;
-}
-.priority-high { background: #d9534f; }   /* red */
-.priority-medium { background: #f0ad4e; } /* orange */
-.priority-low { background: #5bc0de; }    /* blue */
-/* Smooth fade-in for the whole container */
-.container {
-  animation: fadeIn 0.8s ease-in-out;
-}
- 
-/* Task items: gentle lift + shadow on hover */
-li {
-  transition: transform 0.2s ease, box-shadow 0.2s ease;
-}
-li:hover {
-  transform: translateY(-3px);
-  box-shadow: 0 4px 12px rgba(0,0,0,0.1);
-}
- 
-/* Buttons: subtle scale on hover */
-button {
-  transition: background 0.3s ease, transform 0.2s ease;
-}
-button:hover {
-  transform: scale(1.05);
-}
- 
-/* Icons: smooth color and bounce effect */
-.icons i {
-  transition: color 0.3s ease, transform 0.2s ease;
-}
-.icons i:hover {
-  color: #e40707; /* keeps your red theme */
-  transform: scale(1.2);
-}
- 
-/* Countdown text: pulse animation */
-#countdownInfo {
-  animation: pulse 2s infinite;
-}
- 
-/* Priority badges: fade-in effect */
-.priority-badge {
-  animation: fadeIn 0.6s ease-in-out;
-}
- 
-/* Completed tasks: smooth strike-through */
-.completed {
-  text-decoration: line-through;
-  color: #888;
-  transition: color 0.4s ease, text-decoration-color 0.4s ease;
-}
- 
-/* Keyframes */
-@keyframes fadeIn {
-  from { opacity: 0; transform: translateY(10px); }
-  to { opacity: 1; transform: translateY(0); }
-}
- 
-@keyframes pulse {
-  0% { opacity: 1; }
-  50% { opacity: 0.7; }
-  100% { opacity: 1; }
-}
-/* Slide-in animation for tasks when they appear */
-li {
-  animation: slideIn 0.5s ease forwards;
-}
-@keyframes slideIn {
-  from { opacity: 0; transform: translateX(25px); }
-  to { opacity: 1; transform: translateX(0); }
-}
- 
-/* Smooth strike-through when marking tasks complete */
-.completed {
-  text-decoration: line-through;
-  color: #888;
-  transition: color 0.4s ease, text-decoration-color 0.4s ease;
-  animation: fadeStrike 0.6s ease forwards;
-}
-@keyframes fadeStrike {
-  from { color: #333; }
-  to { color: #888; }
-}
- 
-/* Inputs: glow effect on focus */
+
+/* Focus transitions */
 input[type="text"],
 input[type="number"],
 input[type="time"],
@@ -233,39 +99,396 @@ select {
 }
 input:focus, select:focus {
   box-shadow: 0 0 8px rgba(228, 7, 7, 0.4);
-  border-color: #e40707;
+  border-color: var(--brand);
 }
- 
-/* Buttons: ripple-like press effect */
+
+/* ========== Buttons ========== */
+button {
+  padding: 8px 12px;
+  border: 1px solid var(--brand);
+  background: var(--brand);
+  color: #fff;
+  cursor: pointer;
+  border-radius: 4px;
+  transition: background 0.3s ease, transform 0.2s ease;
+}
+button:hover {
+  background: var(--brand-dark);
+  transform: scale(1.05);
+}
 button:active {
   transform: scale(0.95);
   box-shadow: 0 0 10px rgba(228, 7, 7, 0.4);
 }
- 
-/* Countdown: fade color on hover */
-#countdownInfo {
-  transition: color 0.6s ease;
+
+/* ========== List / Tasks ========== */
+ul {
+  padding: 0;
+  list-style: none;
 }
-#countdownInfo:hover {
-  color: #7c1313;
+
+/* item card */
+li {
+  padding: 10px;
+  border: 1px solid #ccc;
+  margin-bottom: 8px;
+  display: flex;
+  justify-content: space-between;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+  animation: slideIn 0.5s ease forwards;
 }
- 
-/* Staggered animation for list items when page loads */
-ul li {
-  opacity: 0;
-  animation: fadeInUp 0.6s ease forwards;
+li:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 4px 12px rgba(0,0,0,0.1);
 }
+
+/* Staggered entrance for first 5 items */
+ul li { opacity: 0; animation: fadeInUp 0.6s ease forwards; }
 ul li:nth-child(1) { animation-delay: 0.1s; }
 ul li:nth-child(2) { animation-delay: 0.2s; }
 ul li:nth-child(3) { animation-delay: 0.3s; }
 ul li:nth-child(4) { animation-delay: 0.4s; }
 ul li:nth-child(5) { animation-delay: 0.5s; }
- 
+
+/* Icons row */
+.icons {
+  display: flex;
+  gap: 10px;
+}
+.icons i {
+  cursor: pointer;
+  transition: color 0.3s ease, transform 0.2s ease;
+}
+.icons i:hover {
+  color: var(--brand);
+  transform: scale(1.2);
+}
+
+/* Completed state */
+.completed {
+  text-decoration: line-through;
+  color: #888;
+  transition: color 0.4s ease, text-decoration-color 0.4s ease;
+  animation: fadeStrike 0.6s ease forwards;
+}
+
+/* Active task highlight */
+.active-task {
+  border: 2px solid var(--brand);
+  background: #fff5f5;
+}
+
+/* ========== Priority Badges ========== */
+.priority-badge {
+  display: inline-block;
+  margin-left: 8px;
+  padding: 2px 6px;
+  border-radius: 10px;
+  font-size: 12px;
+  color: #fff;
+  animation: fadeIn 0.6s ease-in-out;
+}
+.priority-high { background: #d9534f; }   /* red */
+.priority-medium { background: #f0ad4e; } /* orange */
+.priority-low { background: #5bc0de; }    /* blue */
+
+/* ========== Footer Section (within container) ========== */
+.footer-section {
+  margin-top: 15px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 15px;
+  flex-direction: column;
+  align-items: stretch;
+}
+.result-group { flex: 1; width: 100%; }
+#calcBtn { order: 3; align-self: center; }
+.footer-section .result-group:nth-child(3) { order: 1; }
+.footer-section .result-group:nth-child(2) { order: 2; }
+#countdownInfo {
+  width: 100%;
+  min-height: 25px;
+  display: block;
+  animation: pulse 2s infinite;
+  transition: color 0.6s ease;
+}
+#countdownInfo:hover { color: var(--brand-dark); }
+#totalDuration { width: 100%; }
+
+/* ========== Top Ribbon (Fixed) ========== */
+.ribbon-top {
+  position: fixed;
+  top: 0; left: 0; right: 0;
+  z-index: 2000;
+  min-height: var(--ribbon-height);
+  width: 100%;
+  color: #fff;
+  background:
+    linear-gradient(90deg, rgba(124,19,19,0.88), rgba(228,7,7,0.88)),
+    linear-gradient(90deg, var(--brand-dark), var(--brand));
+  border-bottom: 1px solid rgba(255,255,255,0.18);
+  backdrop-filter: blur(6px);
+  box-shadow: 0 6px 16px rgba(0,0,0,0.08);
+  animation: fadeIn 0.6s ease-in-out;
+}
+
+.ribbon-wrap {
+  max-width: 980px;
+  margin: 0 auto;
+  padding: 10px 16px;
+  min-height: var(--ribbon-height);
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.ribbon-icon {
+  background: #ffffff1a;
+  border: 1px solid #ffffff26;
+  color: #fff;
+  width: 28px;
+  height: 28px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 8px;
+  box-shadow: inset 0 1px 0 rgba(255,255,255,0.2);
+}
+
+.ribbon-brand {
+  font-weight: 800;
+  letter-spacing: 0.6px;
+  text-transform: lowercase;
+  font-size: 15px;
+}
+
+.ribbon-accent {
+  margin-left: auto;
+  height: 3px;
+  width: 72px;
+  border-radius: 999px;
+  background: linear-gradient(90deg, #ffd3d3, #ffffff);
+  opacity: 0.65;
+  box-shadow: 0 1px 0 rgba(255,255,255,0.35);
+}
+
+.ribbon-top .ribbon-wrap:hover .ribbon-icon {
+  transform: translateY(-1px);
+  transition: transform 160ms ease;
+}
+
+/* ========== Team Footer (Fixed) ========== */
+.team-footer {
+  position: fixed;
+  bottom: 0; left: 0; right: 0;
+  z-index: 2000;
+  min-height: var(--footer-height);
+  background: #ffffffd9;
+  border-top: 1px solid #ececec;
+  box-shadow: 0 -4px 18px rgba(0,0,0,0.06);
+  backdrop-filter: blur(6px);
+  animation: fadeIn 0.6s ease-in-out;
+  margin-top: 0;   /* remove gap when fixed */
+}
+
+.team-footer-inner {
+  max-width: 980px;
+  margin: 0 auto;
+  padding: 14px 16px;
+  min-height: var(--footer-height);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px 14px;
+  justify-content: center;
+}
+
+.team-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 10px;
+  border-radius: 10px;
+  color: var(--brand-dark);
+  font-weight: 700;
+  border: 1px solid #f2c7c7;
+  background: linear-gradient(180deg, #fff7f7, #fff);
+  box-shadow: 0 1px 0 rgba(255,255,255,0.8), inset 0 0 0 1px #ffffff;
+}
+.team-badge i { color: var(--brand); }
+
+.team-names {
+  display: inline-flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 10px;
+  border-radius: 999px;
+  font-size: 13px;
+  color: #333;
+  background: radial-gradient(120% 120% at 0% 0%, #fff 0%, #fff5f5 100%);
+  border: 1px solid #f0d7d7;
+  box-shadow: 0 1px 0 rgba(255,255,255,0.8), 0 2px 6px rgba(0,0,0,0.04);
+  transition: transform 0.15s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+}
+.chip::before {
+  content: "•";
+  color: var(--brand);
+  font-weight: 900;
+  transform: translateY(-1px);
+}
+.chip:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+  border-color: #eec0c0;
+}
+
+/* ========== Animations ========== */
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(10px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+@keyframes pulse {
+  0% { opacity: 1; }
+  50% { opacity: 0.7; }
+  100% { opacity: 1; }
+}
+@keyframes slideIn {
+  from { opacity: 0; transform: translateX(25px); }
+  to   { opacity: 1; transform: translateX(0); }
+}
+@keyframes fadeStrike {
+  from { color: #333; }
+  to   { color: #888; }
+}
 @keyframes fadeInUp {
   from { opacity: 0; transform: translateY(15px); }
-  to { opacity: 1; transform: translateY(0); }
+  to   { opacity: 1; transform: translateY(0); }
 }
-.active-task {
-  border: 2px solid #e40707;
-  background: #fff5f5;
+/* =========================================
+   Responsive stacking WITHOUT changing laptop view
+   ========================================= */
+
+/* Tablet and below (<= 992px): start stacking inputs nicely */
+@media (max-width: 992px) {
+  /* Keep container comfortable but not oversized */
+  .container {
+    max-width: 650px;  /* same cap as laptop */
+    width: 100%;       /* let it use available width on smaller screens */
+    margin-left: auto;
+    margin-right: auto;
+  }
+
+  /* Input section: keep your existing layout but allow wrap */
+  .input-section {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px; /* you already use 10px – reiterate to keep spacing consistent */
+  }
+
+  /* Each input group takes full width when wrapping */
+  .input-group {
+    flex: 1 1 100%;
+    min-width: 0; /* prevents overflow when labels are long */
+  }
+
+  /* Timeline inputs: two columns on tablets */
+  .timeline-inputs {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 6px;
+  }
+
+  /* Allow task rows and icons to wrap without stretching */
+  li { flex-wrap: wrap; gap: 8px; }
+  .icons { flex-wrap: wrap; }
+}
+
+/* Mobile (<= 768px): fully stack everything */
+@media (max-width: 768px) {
+  /* Reduce side padding a touch to fit small screens */
+  body {
+    padding-left: 12px;
+    padding-right: 12px;
+  }
+
+  /* Inputs: single column */
+  .input-group { flex-basis: 100%; }
+
+  /* Timeline inputs: single column on phones */
+  .timeline-inputs { grid-template-columns: 1fr; }
+
+  /* Buttons: full width feels natural on phones */
+  button { width: 100%; }
+
+  /* Footer section inside the card: stack neatly */
+  .footer-section {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    align-items: stretch;
+  }
+  #calcBtn { align-self: stretch; }
+}
+
+
+@media (max-width: 480px) {
+  
+  .ribbon-wrap,
+  .team-footer-inner {
+    padding-left: 12px;
+    padding-right: 12px;
+  }
+}
+.container {
+  max-width: min(650px, calc(100vw - 40px));  
+  width: 100%;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+/* Optional: on very small phones, give 24px breathing room total */
+@media (max-width: 480px) {
+  .container {
+    max-width: calc(100vw - 24px);
+  }
+}
+
+/* ===== Fixed full-viewport background (Option B) ===== */
+
+/* Keep your body layout/padding; only stop painting the image on body itself */
+body {
+  /* Keep fallback color */
+  background-color: #eee;
+  /* Ensure the pseudo-element sits behind everything */
+  position: relative;
+  z-index: 0;
+
+  /* Remove image from body (we'll paint it via ::before) */
+  background-image: none !important;
+  background-repeat: no-repeat;
+  background-size: cover;
+  background-position: center;
+}
+
+/* Fixed layer that always covers the viewport */
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0; /* top:0; right:0; bottom:0; left:0 */
+  z-index: -1; /* behind all content */
+  pointer-events: none;
+
+  /* Your original background image and behavior */
+  background-image: url('images/img10.png');
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+
+  
 }
